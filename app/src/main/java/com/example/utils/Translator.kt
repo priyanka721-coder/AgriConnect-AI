@@ -1,0 +1,122 @@
+package com.example.utils
+
+object Translator {
+    private val dictionary = mapOf(
+        "en" to mapOf(
+            "Market" to "Market", "Detect" to "Detect", "Fertilizer" to "Fertilizer", "Weather" to "Weather",
+            "Insights" to "Insights", "Schemes" to "Schemes", "Predict" to "Predict", "Ask AI" to "Ask AI",
+            "WEATHER & SOIL" to "WEATHER & SOIL", "Market Insights" to "Market Insights",
+            "Dashboard" to "Dashboard", "Settings" to "Settings", "Notifications" to "Notifications",
+            "Logout" to "Logout", "Marketplace" to "Marketplace", "Checkout" to "Checkout", "Buy Now" to "Buy Now",
+            "Add to Cart" to "Add to Cart", "Delivery Address" to "Delivery Address", "Payment Method" to "Payment Method",
+            "Order Confirmation" to "Order Confirmation", "Total" to "Total", "Order Summary" to "Order Summary",
+            "Quantity: " to "Quantity: ", "Item Total" to "Item Total", "Delivery Fee" to "Delivery Fee",
+            "All" to "All", "Vegetables" to "Vegetables", "Fruits" to "Fruits", "Grains" to "Grains",
+            "Pulses" to "Pulses", "Oil Seeds" to "Oil Seeds", "Commercial Crops" to "Commercial Crops", "Spices" to "Spices",
+            "Rice" to "Rice", "Maize" to "Maize", "Cotton" to "Cotton", "Tomato" to "Tomato", "Chilli" to "Chilli",
+            "Groundnut" to "Groundnut", "Onion" to "Onion", "Potato" to "Potato", "Mango" to "Mango", "Banana" to "Banana",
+            "Sugarcane" to "Sugarcane", "Turmeric" to "Turmeric", "Soybean" to "Soybean", "Sunflower" to "Sunflower",
+            "Urea" to "Urea", "DAP" to "DAP", "Potash" to "Potash", "Organic Fertilizer" to "Organic Fertilizer",
+            "Temperature" to "Temperature", "Rainfall" to "Rainfall", "Wind Speed" to "Wind Speed", "Humidity" to "Humidity",
+            "Weather Forecast" to "Weather Forecast", "Fertilizer Advisor" to "Fertilizer Advisor",
+            "Farming Suggestions" to "Farming Suggestions", "Irrigation recommendation" to "Irrigation recommendation",
+            "Harvest planning" to "Harvest planning", "Chemical Fertilizer" to "Chemical Fertilizer",
+            "Quantity" to "Quantity", "Organic Option" to "Organic Option", "Application Method" to "Application Method",
+            "Best Time to Apply" to "Best Time to Apply", "Estimated Cost (per Acre)" to "Estimated Cost (per Acre)",
+            "Schemes" to "Schemes", "Eligibility" to "Eligibility", "Benefits" to "Benefits", "Required Docs" to "Required Docs",
+            "Apply Now" to "Apply Now", "Pradhan Mantri Kisan Samman Nidhi. Eligible farmers receive ₹6,000 per year in 3 equal installments." to "Pradhan Mantri Kisan Samman Nidhi. Eligible farmers receive ₹6,000 per year in 3 equal installments.",
+            "All landholding farmers' families" to "All landholding farmers' families", "₹6,000 per year direct income support" to "₹6,000 per year direct income support",
+            "Aadhaar Card, Bank Account, Land Records" to "Aadhaar Card, Bank Account, Land Records", "Pradhan Mantri Fasal Bima Yojana. Comprehensive crop insurance from pre-sowing to post-harvest." to "Pradhan Mantri Fasal Bima Yojana. Comprehensive crop insurance from pre-sowing to post-harvest.",
+            "Farmers growing notified crops" to "Farmers growing notified crops", "Crop insurance against natural calamities" to "Crop insurance against natural calamities",
+            "Aadhaar Card, Land Records, Crop Sowing Certificate" to "Aadhaar Card, Land Records, Crop Sowing Certificate", "Provides farmers with timely access to credit for agricultural needs." to "Provides farmers with timely access to credit for agricultural needs.",
+            "Farmers, Tenant farmers, Sharecroppers" to "Farmers, Tenant farmers, Sharecroppers", "Low-interest loans up to ₹3 lakh" to "Low-interest loans up to ₹3 lakh",
+            "Aadhaar, PAN, Land Records, Recent Photos" to "Aadhaar, PAN, Land Records, Recent Photos", "Issues soil health cards to farmers to promote balanced use of fertilizers." to "Issues soil health cards to farmers to promote balanced use of fertilizers.",
+            "All active farmers" to "All active farmers", "Crop-wise recommendations of nutrients and fertilizers" to "Crop-wise recommendations of nutrients and fertilizers",
+            "Farmer registered details, Soil Sample" to "Farmer registered details, Soil Sample", "Financial assistance to farmers in Andhra Pradesh." to "Financial assistance to farmers in Andhra Pradesh.",
+            "Farmers in AP with up to 5 acres of land" to "Farmers in AP with up to 5 acres of land", "₹13,500 per year" to "₹13,500 per year",
+            "Aadhaar, AP Land Records, Bank Account" to "Aadhaar, AP Land Records, Bank Account",
+            "Soil Moisture" to "Soil Moisture", "Market Insights" to "Market Insights", "AI LIVE" to "AI LIVE", "Prediction" to "Prediction",
+            "Sona Masuri Rice" to "Sona Masuri Rice", "Guntur Red Chilli" to "Guntur Red Chilli", "Sell Now" to "Sell Now", "Hold" to "Hold",
+            "AI Assistant Suggestion" to "AI Assistant Suggestion", "\"Current soil PH 6.4 is optimal for planting. Start sowing soon.\"" to "\"Current soil PH 6.4 is optimal for planting. Start sowing soon.\"",
+            "Logged in as:" to "Logged in as:"
+        ),
+        "hi" to mapOf(
+            "Market" to "बाज़ार", "Detect" to "खोजें", "Fertilizer" to "उर्वरक", "Weather" to "मौसम",
+            "Insights" to "अंतर्दृष्टि", "Schemes" to "योजनाएं", "Predict" to "भविष्यवाणी", "Ask AI" to "AI से पूछें",
+            "WEATHER & SOIL" to "मौसम और मिट्टी", "Market Insights" to "बाज़ार अंतर्दृष्टि",
+            "Dashboard" to "डैशबोर्ड", "Settings" to "सेटिंग्स", "Notifications" to "सूचनाएं",
+            "Logout" to "लॉग आउट", "Marketplace" to "मार्केटप्लेस", "Checkout" to "चेकआउट", "Buy Now" to "अभी खरीदें",
+            "Add to Cart" to "कार्ट में डालें", "Delivery Address" to "वितरण पता", "Payment Method" to "भुगतान विधि",
+            "Order Confirmation" to "ऑर्डर की पुष्टि", "Total" to "कुल", "Order Summary" to "ऑर्डर सारांश",
+            "Quantity: " to "मात्रा: ", "Item Total" to "कुल आइटम", "Delivery Fee" to "वितरण शुल्क",
+            "All" to "सभी", "Vegetables" to "सब्जियां", "Fruits" to "फल", "Grains" to "अनाज",
+            "Pulses" to "दालें", "Oil Seeds" to "तिलहन", "Commercial Crops" to "वाणिज्यिक फसलें", "Spices" to "मसाले",
+            "Rice" to "चावल", "Maize" to "मक्का", "Cotton" to "कपास", "Tomato" to "टमाटर", "Chilli" to "मिर्च",
+            "Groundnut" to "मूंगफली", "Onion" to "प्याज", "Potato" to "आलू", "Mango" to "आम", "Banana" to "केला",
+            "Sugarcane" to "गन्ना", "Turmeric" to "हल्दी", "Soybean" to "सोयाबीन", "Sunflower" to "सूरजमुखी",
+            "Urea" to "यूरिया", "DAP" to "डीएपी", "Potash" to "पोटाश", "Organic Fertilizer" to "जैविक उर्वरक",
+            "Temperature" to "तापमान", "Rainfall" to "वर्षा", "Wind Speed" to "हवा की गति", "Humidity" to "नमी",
+            "Weather Forecast" to "मौसम का पूर्वानुमान", "Fertilizer Advisor" to "उर्वरक सलाहकार",
+            "Farming Suggestions" to "खेती के सुझाव", "Irrigation recommendation" to "सिंचाई की सिफारिश",
+            "Harvest planning" to "फसल योजना", "Chemical Fertilizer" to "रासायनिक उर्वरक",
+            "Quantity" to "मात्रा", "Organic Option" to "जैविक विकल्प", "Application Method" to "लागू करने की विधि",
+            "Best Time to Apply" to "लागू करने का सबसे अच्छा समय", "Estimated Cost (per Acre)" to "अनुमानित लागत (प्रति एकड़)"
+        ),
+        "te" to mapOf(
+            "Market" to "మార్కెట్", "Detect" to "గుర్తించు", "Fertilizer" to "ఎరువులు", "Weather" to "వాతావరణం",
+            "Insights" to "అంచనాలు", "Schemes" to "పథకాలు", "Predict" to "అంచనా", "Ask AI" to "AI ను అడగండి",
+            "WEATHER & SOIL" to "వాతావరణం & నేల", "Market Insights" to "మార్కెట్ అంతర్దృష్టులు",
+            "Dashboard" to "డాష్‌బోర్డ్", "Settings" to "సెట్టింగ్‌లు", "Notifications" to "నోటిఫికేషన్‌లు",
+            "Logout" to "లాగ్ అవుట్", "Marketplace" to "మార్కెట్ ప్లేస్", "Checkout" to "చెక్అవుట్", "Buy Now" to "ఇప్పుడే కొనండి",
+            "Add to Cart" to "కార్ట్‌కు జోడించు", "Delivery Address" to "డెలివరీ చిరునామా", "Payment Method" to "చెల్లింపు పద్ధతి",
+            "Order Confirmation" to "ఆర్డర్ నిర్ధారణ", "Total" to "మొత్తం", "Order Summary" to "ఆర్డర్ సారాంశం",
+            "Quantity: " to "పరిమాణం: ", "Item Total" to "మొత్తం వస్తువు పరిమాణం", "Delivery Fee" to "డెలివరీ ఛార్జీ",
+            "All" to "అన్నీ", "Vegetables" to "కూరగాయలు", "Fruits" to "పండ్లు", "Grains" to "ధాన్యాలు",
+            "Pulses" to "పప్పులు", "Oil Seeds" to "నూనె గింజలు", "Commercial Crops" to "వాణిజ్య పంటలు", "Spices" to "సుగంధ ద్రవ్యాలు",
+            "Rice" to "వరి", "Maize" to "మొక్కజొన్న", "Cotton" to "పత్తి", "Tomato" to "టమాటా", "Chilli" to "మిరపకాయ",
+            "Groundnut" to "వేరుశనగ", "Onion" to "ఉల్లిపాయ", "Potato" to "బంగాళదుంప", "Mango" to "మామిడి", "Banana" to "అరటి",
+            "Sugarcane" to "చెరకు", "Turmeric" to "పసుపు", "Soybean" to "సోయాబీన్", "Sunflower" to "పొద్దుతిరుగుడు",
+            "Urea" to "యూరియా", "DAP" to "డి.ఏ.పీ", "Potash" to "పొటాష్", "Organic Fertilizer" to "సేంద్రీయ ఎరువు",
+            "Temperature" to "ఉష్ణోగ్రత", "Rainfall" to "వర్షపాతం", "Wind Speed" to "గాలి వేగం", "Humidity" to "తేమ శాతం",
+            "Weather Forecast" to "వాతావరణ సూచన", "Fertilizer Advisor" to "ఎరువుల సలహాదారు",
+            "Farming Suggestions" to "వ్యవసాయ సూచనలు", "Irrigation recommendation" to "నీటిపారుదల సిఫార్సు",
+            "Harvest planning" to "పంట ప్రణాళిక", "Chemical Fertilizer" to "రసాయన ఎరువు",
+            "Quantity" to "పరిమాణం", "Organic Option" to "సేంద్రీయ ఎంపిక", "Application Method" to "దరఖాస్తు విధానం",
+            "Best Time to Apply" to "ఉత్తమ సమయం", "Estimated Cost (per Acre)" to "అంచనా వ్యయం (ఎకరానికి)"
+        ),
+        "ta" to mapOf(
+            "Market" to "சந்தை", "Detect" to "கண்டுபிடி", "Fertilizer" to "உரம்", "Weather" to "வானிலை",
+            "Insights" to "நுண்ணறிவு", "Schemes" to "திட்டங்கள்", "Predict" to "கணிக்க", "Ask AI" to "AI ஐ கேள்",
+            "WEATHER & SOIL" to "வானிலை & மண்", "Market Insights" to "சந்தை நுண்ணறிவு",
+            "Dashboard" to "டாஷ்போர்டு", "Settings" to "அமைப்புகள்", "Notifications" to "அறிவிப்புகள்",
+            "Logout" to "வெளியேறு", "Marketplace" to "சந்தைப்பகுதி", "Checkout" to "சரிபார்க்கவும்", "Buy Now" to "இப்போது வாங்கு",
+            "Add to Cart" to "கார்ட்டில் சேர்", "Delivery Address" to "விநியோக முகவரி", "Payment Method" to "கட்டண முறை",
+            "Order Confirmation" to "ஆர்டர் உறுதிப்படுத்தல்", "Total" to "மொத்தம்", "Order Summary" to "ஆர்டர் சுருக்கம்",
+            "Quantity: " to "அளவு: ", "Item Total" to "பொருள் மொத்தம்", "Delivery Fee" to "பிரசவ கட்டணம்"
+        ),
+        "kn" to mapOf(
+            "Market" to "ಮಾರುಕಟ್ಟೆ", "Detect" to "ಪತ್ತೆಹಚ್ಚಿ", "Fertilizer" to "ರಸಗೊಬ್ಬರ", "Weather" to "ಹವಾಮಾನ",
+            "Insights" to "ಒಳನೋಟಗಳು", "Schemes" to "ಯೋಜನೆಗಳು", "Predict" to "ಊಹಿಸಿ", "Ask AI" to "AI ಅನ್ನು ಕೇಳಿ",
+            "WEATHER & SOIL" to "ಹವಾಮಾನ ಮತ್ತು ಮಣ್ಣು", "Market Insights" to "ಮಾರುಕಟ್ಟೆ ಒಳನೋಟಗಳು",
+            "Dashboard" to "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", "Settings" to "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", "Notifications" to "ಸೂಚನೆಗಳು",
+            "Logout" to "ಲಾಗ್ ಔಟ್", "Marketplace" to "ಮಾರುಕಟ್ಟೆ", "Checkout" to "ಚೆಕ್ಔಟ್", "Buy Now" to "ಈಗ ಖರೀದಿಸಿ",
+            "Add to Cart" to "ಕಾರ್ಟ್‌ಗೆ ಸೇರಿಸಿ", "Delivery Address" to "ವಿತರಣಾ ವಿಳಾಸ", "Payment Method" to "ಪಾವತಿ ವಿಧಾನ",
+            "Order Confirmation" to "ಆದೇಶ ದೃಢೀಕರಣ", "Total" to "ಒಟ್ಟು", "Order Summary" to "ಆದೇಶ ಸಾರಾಂಶ",
+            "Quantity: " to "ಪ್ರಮಾಣ: ", "Item Total" to "ಐಟಂ ಒಟ್ಟು", "Delivery Fee" to "ವಿತರಣಾ ಶುಲ್ಕ"
+        ),
+        "ml" to mapOf(
+            "Market" to "മാർക്കറ്റ്", "Detect" to "കണ്ടെത്തുക", "Fertilizer" to "വളം", "Weather" to "കാലാവസ്ഥ",
+            "Insights" to "സ്ഥിതിവിവരക്കണക്കുകൾ", "Schemes" to "പദ്ധതികൾ", "Predict" to "പ്രവചിക്കുക", "Ask AI" to "AI യോട് ചോദിക്കുക",
+            "WEATHER & SOIL" to "കാലാവസ്ഥയും മണ്ണും", "Market Insights" to "മാർക്കറ്റ് സ്ഥിതിവിവരക്കണക്കുകൾ",
+            "Dashboard" to "ഡാഷ്‌ബോർഡ്", "Settings" to "ക്രമീകരണങ്ങൾ", "Notifications" to "അറിയിപ്പുകൾ",
+            "Logout" to "ലോഗൗട്ട്", "Marketplace" to "മാർക്കറ്റ് പ്ലേസ്", "Checkout" to "ചെക്ക്ഔട്ട്", "Buy Now" to "ഇപ്പോൾ വാങ്ങുക",
+            "Add to Cart" to "കാർട്ടിലേക്ക് ചേർക്കുക", "Delivery Address" to "ഡെലിവറി വിലാസം", "Payment Method" to "പേയ്‌മെൻ്റ് രീതി",
+            "Order Confirmation" to "ഓർഡർ സ്ഥിരീകരണം", "Total" to "ആകെ", "Order Summary" to "ഓർഡർ സംഗ്രഹം",
+            "Quantity: " to "അളവ്: ", "Item Total" to "ഇനം ആകെ", "Delivery Fee" to "ഡെലിവറി ഫീസ്"
+        )
+    )
+
+    fun tr(text: String, lang: String): String {
+        return dictionary[lang]?.get(text) ?: text
+    }
+}
